@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy – SubRewind Browser Extension</title>
+  <meta name="description" content="Privacy policy for the SubRewind Chrome extension: what data it stores locally, what it sends to the user's own server, and what it never collects." />
+  <style>
+    :root { color-scheme: light dark; --fg: #1a1a1a; --muted: #555; --bg: #fff; --card: #f5f5f5; --border: #ddd; --accent: #0066cc; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e6e6e6; --muted: #aaa; --bg: #111; --card: #1c1c1c; --border: #333; --accent: #66aaff; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2.5rem 1.25rem 4rem; font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 46rem; margin: 0 auto; }
+    h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .35rem; }
+    .updated { color: var(--muted); font-size: .9rem; margin: 0 0 2rem; }
+    h2 { font-size: 1.2rem; margin: 2.25rem 0 .6rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+    p, li { margin: 0 0 .75rem; }
+    ul { padding-left: 1.4rem; }
+    code { font: .9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--card); padding: .1em .35em; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: .75rem 0 1.25rem; font-size: .95rem; }
+    th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border: 1px solid var(--border); }
+    th { background: var(--card); font-weight: 600; }
+    a { color: var(--accent); }
+    .summary { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 .5rem; }
+    .summary p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy – SubRewind Browser Extension</h1>
+  <p class="updated">Last updated: December 31, 2026</p>
+
+  <div class="summary">
+    <p><strong>In short:</strong> the SubRewind extension does not collect, sell, or share any personal data. It has no developer-run servers and no analytics. Everything it stores stays in your browser. Network requests go only to the video site you are already viewing (to load its subtitles) and to <em>your own</em> self-hosted SubRewind server, which you connect to explicitly.</p>
+  </div>
+
+  <h2>What SubRewind is</h2>
+  <p>SubRewind is a self-hosted application for capturing, searching, and looping subtitles of online videos. The browser extension works together with a SubRewind server that <strong>you install and run yourself</strong> (for example on your own computer or home server). The extension does not work without your own server; there is no hosted service operated by the developer.</p>
+
+  <h2>Data stored locally in your browser</h2>
+  <p>The extension uses <code>chrome.storage.local</code> and <code>chrome.storage.session</code>. This data never leaves your device except where stated below.</p>
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Storage</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Address (origin) of your SubRewind server</td><td><code>storage.local</code></td><td>Remember which server you connected to. Stored only after you click “Connect”.</td></tr>
+      <tr><td>Recent search terms (last 10)</td><td><code>storage.local</code></td><td>Show a search history inside the subtitle search panel.</td></tr>
+      <tr><td>Theme colors (10 color tokens) and UI language</td><td><code>storage.local</code></td><td>Make the panel match the look and language of your SubRewind web UI.</td></tr>
+      <tr><td>Result of the last capture (status only, no subtitle text)</td><td><code>storage.local</code></td><td>Show a “Captured” badge on the track list.</td></tr>
+      <tr><td>Whether the public website is reachable (yes/no + timestamp)</td><td><code>storage.local</code></td><td>Decide whether to show a link to the SubRewind website. Expires after 24 hours.</td></tr>
+      <tr><td>Search panel state (query, open/closed, position)</td><td><code>storage.session</code></td><td>Restore the panel when you switch tabs. Cleared automatically when the tab is closed.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Data sent to your own SubRewind server</h2>
+  <p>Once you have connected to a server, the extension communicates <strong>only</strong> with that server address:</p>
+  <ul>
+    <li><strong>Subtitle text</strong> of a video, when you click the capture button on a Bilibili or YouTube watch page. This is sent to your server so it can be stored and searched.</li>
+    <li><strong>Search queries</strong> you type into the search panel, so your server can return matching subtitle lines.</li>
+    <li><strong>Compatibility check</strong>: a request to <code>/api/v1/system-info</code> before each call, to make sure the server version matches the extension.</li>
+  </ul>
+  <p>These requests are sent without cookies and without any credentials (<code>credentials: 'omit'</code>). The developer of the extension has no access to your server and never sees this data.</p>
+
+  <h2>Data read from video pages</h2>
+  <p>On Bilibili and YouTube watch pages, the extension reads the <strong>subtitle tracks</strong> of the video currently open in the tab — the same data the site's own player loads. It also reads the page's address and the current playback position. This is needed to list available subtitle tracks, to jump to a search hit, and to run A-B loops.</p>
+  <p><strong>About cookies on Bilibili / YouTube:</strong> the subtitle requests are sent with the browser's normal cookies for that site (<code>credentials: 'include'</code>), exactly as the site's own player does. This is required because some tracks (for example AI-generated or user-uploaded subtitles) are only served to signed-in viewers. The extension's code does not read, store, or forward these cookies itself — the browser attaches them automatically, and they are only ever sent to the site you are already on. The subtitle text obtained this way is only sent to your own SubRewind server when you click the capture button.</p>
+  <p>On your own SubRewind web UI tab, the extension reads two preferences from that page's local storage — the theme and the UI language you chose — so the search panel can match them.</p>
+  <p>The extension does not read your account name, password, or profile information from any page.</p>
+
+  <h2>Permissions and why they are needed</h2>
+  <table>
+    <thead>
+      <tr><th>Permission</th><th>Reason</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>storage</code></td><td>Store the settings listed above locally.</td></tr>
+      <tr><td><code>activeTab</code>, <code>scripting</code></td><td>Read subtitle tracks from the video page you are on, and show the search panel and loop controls, after you click the extension icon.</td></tr>
+      <tr><td>Host access to <code>bilibili.com</code> and <code>youtube.com</code></td><td>Load the public subtitle tracks of the video you are watching.</td></tr>
+      <tr><td>Host access to <code>subrewind.com</code></td><td>Check whether the public website is online (HTTP status only; redirects are followed but no content is read or stored).</td></tr>
+      <tr><td>Optional host access to any address</td><td>Because the server is self-hosted, its address is chosen by you. When you click “Connect” on your own SubRewind web UI, the browser asks you to confirm access to <strong>that one address only</strong>. Nothing is requested at installation time.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What the extension does not do</h2>
+  <ul>
+    <li>It does not collect, use, or sell personal information such as names, email addresses, account names, or device identifiers.</li>
+    <li>It does not read cookies itself, read browser history, or access your account details on Bilibili or YouTube.</li>
+    <li>It does not track browsing activity and does not record which websites you visit.</li>
+    <li>It does not include analytics, advertising, or third-party SDKs, and does not load any code from the internet.</li>
+    <li>It does not transmit any data to the developer or to any third party.</li>
+  </ul>
+
+  <h2>Changes to this policy</h2>
+  <p>If the extension's behavior changes, this page will be updated and the “Last updated” date above will reflect the change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <a href="mailto:subrewind@163.com">subrewind@163.com</a></p>
+</main>
+</body>
+</html>
